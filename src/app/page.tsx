@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Dashboard } from "@/components/dashboard/Dashboard";
 import {
   getCurrentUserSafe,
   isInsForgeConfigured,
   useMocks,
 } from "@/lib/insforge/client";
+import { mockElectricalDashboard } from "@/lib/mock/electrical-dashboard";
 
 type AuthState = "checking" | "configured" | "mocked" | "pending";
 
@@ -44,6 +46,10 @@ export default function Home() {
     mocked: "Modo mocks activo",
     pending: "Configuracion de InsForge pendiente",
   }[authState];
+
+  if (useMocks) {
+    return <Dashboard data={mockElectricalDashboard} />;
+  }
 
   return (
     <div className="flex flex-1 flex-col bg-zinc-50 font-sans text-zinc-950 dark:bg-black dark:text-zinc-50">
