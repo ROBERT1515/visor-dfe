@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+data/source/*.xlsx
+data/source/*.xls
+.env.local
+data/source/*.xlsx
+data/source/*.xls
+.env.local
